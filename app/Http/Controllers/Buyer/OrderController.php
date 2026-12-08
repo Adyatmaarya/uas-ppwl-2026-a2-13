@@ -38,7 +38,7 @@ class OrderController extends Controller
         $data = $request->validate([
             'phone'    => 'required|string|max:20',
             'note'     => 'nullable|string|max:500',
-            'document' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'document' => 'required|file|mimes:pdf,jfif,jpg,jpeg,png|max:2048',
         ]);
 
         // Disimpan di disk "local" (storage/app/private), bukan public,
