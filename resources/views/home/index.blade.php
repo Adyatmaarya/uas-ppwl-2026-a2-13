@@ -23,11 +23,18 @@
         <select name="transmisi" class="form-select w-auto">
             <option value="">Semua transmisi</option>
             @foreach (\App\Models\Car::TRANSMISI as $t)
-                <option @selected(request('transmisi') === $t)>{{ $t }}</option>
+                <option value="{{ $t }}" @selected(request('transmisi') === $t)>{{ $t }}</option>
+            @endforeach
+            
+        </select>
+        <select name="bahan_bakar" class="form-select w-auto">
+            <option value="">Semua Bahan Bakar</option>
+            @foreach (\App\Models\Car::BAHAN_BAKAR as $t)
+                <option value="{{ $t }}" @selected(request('bahan_bakar') === $t)>{{ $t }}</option>
             @endforeach
         </select>
         <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
-        @if (request()->hasAny(['q', 'merek', 'transmisi']))
+        @if (request()->hasAny(['q', 'merek', 'transmisi', 'bahan_bakar']))
             <a href="{{ route('home') }}" class="btn btn-outline-secondary">Reset</a>
         @endif
     </form>
