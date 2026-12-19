@@ -20,7 +20,7 @@ class HomeController extends Controller
             ->when($request->bahan_bakar, fn ($q, $t) => $q->where('fuel', $t))
             ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
             ->latest()
-            ->paginate(9)
+            ->paginate(6)
             ->withQueryString();
 
 
