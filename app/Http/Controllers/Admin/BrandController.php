@@ -28,7 +28,7 @@ class BrandController extends Controller
         Brand::create($data);
 
         return redirect()->route('admin.brands.index')
-            ->with('success', 'Merek berhasil diperbarui.');
+            ->with('success', 'Merek berhasil ditambahkan.');
     }
 
     public function edit(Brand $brand)
